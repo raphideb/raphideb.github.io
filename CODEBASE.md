@@ -81,6 +81,10 @@ lose.
   **astronomy per-section dark mode**: pages under `/astronomy/` default to dark and
   remember their choice under a separate key (`td-color-theme-astronomy`), independent of
   the rest of the site. Works together with `assets/js/dark-mode.js`.
+  Also emits JSON-LD from the front matter param `seo_json` (astronomy pages only).
+  `seo_json` must be a JSON **block string** (`seo_json: |`), not a YAML map: Hugo
+  lowercases map keys (breaking camelCase schema.org properties), and `jsonify` inside
+  `<script>` gets escaped into a JS string literal. The string is output via `safeJS`.
 - `page-meta-lastmod.html` — simpler "last modified" line without the git commit link.
 - `back-to-top.html` — **unused**, nothing references it.
 - `sidebar.html` — copy of Docsy 0.15.0's with one changed line. Docsy ≤0.13 rooted the

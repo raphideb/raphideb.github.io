@@ -19,7 +19,7 @@
 </script>
 {{ if .Params.seo_json }}
 <script type="application/ld+json">
-{{ .Params.seo_json | jsonify }}
+{{ .Params.seo_json | safeJS }}
 </script>
 {{ end }}
 {{ end -}}
