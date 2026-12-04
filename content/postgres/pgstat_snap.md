@@ -69,7 +69,7 @@ CALL pgstat_snap_collect(5, 120);
 After you collected the snapshots, check out the [Drilldown Section](/postgres/pgstat_snap/#drill-down) for how to query the views.
 
 ### Reset
-Because everything is timestamped, a reset is usually not needed between CALLs to create_snapshot. But you can, for example to cleanup the tables and free some space. You can also reset pg_stats*.
+Because everything is timestamped, a reset is usually not needed between CALLs to pgstat_snap_collect. But you can, for example to cleanup the tables and free some space. You can also reset pg_stats*.
 
 Reset all pgstat_snap tables with:
 ```sql
@@ -90,11 +90,11 @@ SELECT pgstat_snap_help();
 ```
 
 ## How it works 
-The first argument to create_snapshot is the interval in seconds, the second argument is how many snapshots should be collected. Every *interval* seconds, *select * from pg_stat_statements* will be inserted into *pgstat_snap_stat_history* and *select * from pgstat_act_statements* into *pgstat_snap_act_history*. 
+The first argument to *pgstat_snap_collect* is the interval in seconds, the second argument is how many snapshots should be collected. Every *interval* seconds, *select * from pg_stat_statements* will be inserted into *pgstat_snap_stat_history* and *select * from pg_stat_activity* into *pgstat_snap_act_history*. 
 
 For every row, a timestamp will be added. Only rows where the "rows" column has changed will be inserted into *pgstat_snap_stat_history* and always only one row per timestamp, dbid and queryid. Every insert is immediately committed to be able to live follow the tables/views.
 
-The views have a *_d* column which displays the difference between the current row and the last row where the query was recorded in the pgstat_snap_stat_history table. *NULL* values in *rows_d*, *calls_d* and so on mean, that no previous row for this query was found because it was executed the first time since create_snapshot was running. 
+The views have a *_d* column which displays the difference between the current row and the last row where the query was recorded in the pgstat_snap_stat_history table. *NULL* values in *rows_d*, *calls_d* and so on mean, that no previous row for this query was found because it was executed the first time since pgstat_snap_collect was running. 
 
 The views also contain the datname, wait events and the first 20 characters of the query, making it easier to identify queries of interest.
 

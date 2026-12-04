@@ -64,6 +64,13 @@ resources:
       camera: "ASI585MC"
       frames: "613 × 8s"
 # Other
+  - src: "deepsky/m42.png"
+    title: "M42 - Orion- and Running Man Nebula"
+    params:
+      date: "2026-11-13"
+      telescope: "Seestar S50pro"
+      camera: "ZWO"
+      frames: "586 × 20s"
   - src: "deepsky/m45.png"
     title: "M45 - Pleiades"
     params:
